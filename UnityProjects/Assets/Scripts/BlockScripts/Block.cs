@@ -7,6 +7,7 @@ public class Block : MonoBehaviour
     //Add building effects here
     private BlockModel model;
     private BlockData data;
+    public BlockData Data => data;
     private List<Renderer> renderers = new();
     [SerializeField] private Material positiveMaterial;
     [SerializeField] private Material negativeMaterial;

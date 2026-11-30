@@ -3,6 +3,8 @@ using UnityEngine;
 public class DeletionSystem : BlockRaycastSystem
 {
     private Block toDestroy;
+    [SerializeField] private BuildingSystem buildingSystem;
+
     private void Update()
     {
         if (GameStateManager.Instance.GameState == GameStateManager.GameStates.Deletion)
@@ -27,6 +29,7 @@ public class DeletionSystem : BlockRaycastSystem
             toDestroy.ChangeState(Block.BlockState.NEGATIVE);
             if (Input.GetMouseButtonDown(0))
             {
+                buildingSystem.BlockRemoved(toDestroy.Data);
                 grid.DestroyBlock(toDestroy);
                 toDestroy = null;
             }

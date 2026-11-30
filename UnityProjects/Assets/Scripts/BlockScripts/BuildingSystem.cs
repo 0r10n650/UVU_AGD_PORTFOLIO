@@ -9,6 +9,7 @@ public class BuildingSystem :  BlockRaycastSystem
     [SerializeField] private BlockPreview previewPrefab;
     [SerializeField] private Block blockPrefab;
     [SerializeField] private float threshold;
+    private Dictionary<BlockData, int> placedCounts = new Dictionary<BlockData, int>();
     private float scrollAccumulator = 0f;
 
     public bool HasSelection => preview != null;
@@ -36,7 +37,7 @@ public class BuildingSystem :  BlockRaycastSystem
         }
         preview.transform.position = mouseWorldPosition;
         List<Vector3> blockPosition = preview.BlockModel.GetAllBlockPositions();
-        bool canBuild = grid.CanBuild(blockPosition);
+        bool canBuild = grid.CanBuild(blockPosition) && CanPlaceMore(preview.Data);
         if (canBuild)
         {
             preview.transform.position = GetSnappedCenterPosition(blockPosition);
@@ -47,16 +48,31 @@ public class BuildingSystem :  BlockRaycastSystem
             preview.ChangeState(BlockPreview.BlockPreviewState.NEGATIVE);
         }
     }
+    private bool CanPlaceMore(BlockData data)
+    {
+        if (data.blockLimit == 0) return true;      // 0 = unlimited
+        placedCounts.TryGetValue(data, out int count);
+        return count < data.blockLimit;
+    }
+    public void BlockRemoved(BlockData data)
+    {
+        if (placedCounts.TryGetValue(data, out int count))
+        {
+            placedCounts[data] = Mathf.Max(0, count - 1);
+        }
+    }
     private void PlaceBlock(InputAction.CallbackContext context)
     {
-        if (preview == null)
-        {
-            return;
-        }
-        List<Vector3> blockPosition = preview.BlockModel.GetAllBlockPositions();
+        if (preview == null) return;
+        List<Vector3> blockPositions = preview.BlockModel.GetAllBlockPositions();
+        if (!grid.CanBuild(blockPositions) || !CanPlaceMore(preview.Data)) return;
+
         Block block = Instantiate(blockPrefab, preview.transform.position, Quaternion.identity);
         block.Setup(preview.Data, preview.BlockModel.Rotation);
-        grid.SetBlock(block, blockPosition);
+        grid.SetBlock(block, blockPositions);
+
+        placedCounts.TryGetValue(preview.Data, out int count);
+        placedCounts[preview.Data] = count + 1;
     }
     private void RotateBlock(InputAction.CallbackContext context)
     {

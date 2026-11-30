@@ -9,7 +9,7 @@ public class MarbleData
     [field: SerializeField] public Element Cur_Element { get; private set; }
     [field: SerializeField] public int ShineAmount { get; private set; } = 0;
     [field: SerializeField] public float Opacity { get; private set; } = 0;
-[field: SerializeField] public Material Cur_Material { get; private set; }
+    [field: SerializeField] public Material Cur_Material { get; private set; }
 
     public enum Element { Fire, Water, Storm, Dark, Earth, None }
 
