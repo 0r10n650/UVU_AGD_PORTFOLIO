@@ -301,6 +301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeletionSystem
   grid: {fileID: 756810293}
+  buildingSystem: {fileID: 1692708573}
 --- !u!1 &549412032
 GameObject:
   m_ObjectHideFlags: 0
