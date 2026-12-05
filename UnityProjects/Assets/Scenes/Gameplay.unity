@@ -655,6 +655,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 117fadc5f66d0a84c8eace07ea931274, type: 2}
   - {fileID: 11400000, guid: c687a2f68fda16e4ca7b7d2e9c01c845, type: 2}
   - {fileID: 11400000, guid: ea0885fc5140eff458eae6b97ac24cb5, type: 2}
+  - {fileID: 11400000, guid: 8b0b109e4ee1b4d41a50f85ab305d0e0, type: 2}
   buildingSystem: {fileID: 1692708573}
   previewImage: {fileID: 738338035}
   previewData: {fileID: 0}
@@ -1046,6 +1047,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474748baee7cce544abf3efcfcfd8c09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
+  goalManager:
+    randomizableStats: 000000000100000004000000
+    colors: []
+    maxAmount: 3
 --- !u!1 &1872252116
 GameObject:
   m_ObjectHideFlags: 0

@@ -24,6 +24,7 @@ public class MarbleData
         material
 
     }
+    public static MarbleData CreateDefault() => new MarbleData(Color.gray);
     public MarbleData(Color color, int age = 0, int shatter = 0, Element element = Element.None, int shine = 0, float opacity = 0, Material material = null)
     {
         AgeAmount = age;
