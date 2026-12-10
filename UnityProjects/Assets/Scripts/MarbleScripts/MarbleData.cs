@@ -10,6 +10,7 @@ public class MarbleData
     [field: SerializeField] public int ShineAmount { get; private set; } = 0;
     [field: SerializeField] public float Opacity { get; private set; } = 0;
     [field: SerializeField] public Material Cur_Material { get; private set; }
+    public event System.Action OnChanged;
 
     public enum Element { Fire, Water, Storm, Dark, Earth, None }
 
@@ -60,6 +61,21 @@ public class MarbleData
             case stat.material:
                 Cur_Material = material;
                 break;
+        }
+        OnChanged?.Invoke();
+    }
+    public string GetStatText(stat s)
+    {
+        switch (s)
+        {
+            case stat.ageAmount: return AgeAmount.ToString();
+            case stat.shatterAmount: return ShatterAmount.ToString();
+            case stat.shineAmount: return ShineAmount.ToString();
+            case stat.opacity: return Opacity.ToString("0.##");
+            case stat.element: return Cur_Element.ToString();
+            case stat.material: return Cur_Material != null ? Cur_Material.name : "None";
+            case stat.color: return $"<color=#{ColorUtility.ToHtmlStringRGBA(Cur_Color)}>████</color>";
+            default: return "";
         }
     }
 }

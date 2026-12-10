@@ -67,7 +67,8 @@ public class GameStateManager : MonoBehaviour
         add => goalManager.OnGoalChanged += value;
         remove => goalManager.OnGoalChanged -= value;
     }
-    public event Action<bool, Dictionary<MarbleData.stat, bool>> OnResult
+
+    public event Action<MarbleResult> OnResult
     {
         add => goalManager.OnResult += value;
         remove => goalManager.OnResult -= value;

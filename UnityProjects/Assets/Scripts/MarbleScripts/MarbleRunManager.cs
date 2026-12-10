@@ -1,10 +1,13 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class MarbleRunManager : MonoBehaviour
 {
     private List<MarbleSpawner> spawners;
     private List<Marble> marbles = new List<Marble>();
+    public event Action<Marble> OnMarbleSpawned;
+    public event Action OnRunStopped;
 
     public bool Running { get; private set; } = false ;
 
@@ -16,6 +19,7 @@ public class MarbleRunManager : MonoBehaviour
         {
             Marble newMarble = spawner.SpawnMarble(new MarbleData(Color.gray));
             marbles.Add(newMarble);
+            OnMarbleSpawned?.Invoke(newMarble);
         }
         Running = true;
     }
@@ -27,6 +31,7 @@ public class MarbleRunManager : MonoBehaviour
             Destroy(marble.gameObject);
         }
         marbles.Clear();
+        OnRunStopped?.Invoke();
         Running = false;
     }
 }

@@ -10,9 +10,9 @@ public class GoalManager
     [SerializeField] private List<Color> colors = new List<Color>();
     [SerializeField] private int maxAmount = 3;
 
+    public event Action<MarbleResult> OnResult;
     public MarbleData Goal { get; private set; }
     public event Action<MarbleData> OnGoalChanged;
-    public event Action<bool, Dictionary<MarbleData.stat, bool>> OnResult;
 
     // difficulty = how many stats differ from the default marble
     public void NewGoal(int difficulty)
@@ -61,9 +61,14 @@ public class GoalManager
     public void SubmitMarble(Marble marble)
     {
         if (Goal == null) return;
-        var results = MarbleComparison.CompareMarbles(marble.Data, Goal);
-        bool won = results.Values.All(matched => matched);
-        MarbleComparison.DisplayComparison(results);
-        OnResult?.Invoke(won, results);
+        var matches = MarbleComparison.CompareMarbles(marble.Data, Goal);
+        MarbleComparison.DisplayComparison(matches);
+        OnResult?.Invoke(new MarbleResult
+        {
+            Marble = marble.Data,
+            Goal = Goal,
+            Matches = matches,
+            Won = matches.Values.All(m => m)
+        });
     }
 }
