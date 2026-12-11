@@ -95,6 +95,26 @@ public class BlockGrid: MonoBehaviour
         }
         Destroy(b.gameObject);
     }
+    public void ClearAll()
+    {
+        var destroyed = new HashSet<Block>();
+        for (int x = 0; x < grid.GetLength(0); x++)
+        {
+            for (int y = 0; y < grid.GetLength(1); y++)
+            {
+                for (int z = 0; z < grid.GetLength(2); z++)
+                {
+                    Block b = grid[x, y, z].GetBlock();
+                    if (b != null && !destroyed.Contains(b))
+                    {
+                        destroyed.Add(b);
+                        Destroy(b.gameObject);
+                    }
+                    grid[x, y, z] = new BlockGridCell();
+                }
+            }
+        }
+    }
 }
 
 public class BlockGridCell

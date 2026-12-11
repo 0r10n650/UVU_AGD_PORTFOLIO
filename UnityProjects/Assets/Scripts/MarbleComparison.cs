@@ -1,5 +1,30 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+
+public class MarbleComparison : MonoBehaviour
+{
+    public static Dictionary<MarbleData.stat, bool> CompareMarbles(MarbleData current, MarbleData goal)
+    {
+        Dictionary<MarbleData.stat, bool> results = new Dictionary<MarbleData.stat, bool>();
+
+        foreach (MarbleData.stat s in Enum.GetValues(typeof(MarbleData.stat)))
+        {
+            results.Add(s, current.GetStat(s) == goal.GetStat(s));
+        }
+        return results;
+    }
+
+    public static void DisplayComparison(Dictionary<MarbleData.stat, bool> stats)
+    {
+        foreach (KeyValuePair<MarbleData.stat, bool> pair in stats)
+        {
+            Debug.Log(pair);
+        }
+    }
+}
+/* using System;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -48,3 +73,4 @@ public class MarbleComparison : MonoBehaviour
         }
     }
 }
+*/

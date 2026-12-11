@@ -3,6 +3,76 @@ using UnityEngine;
 [System.Serializable]
 public class MarbleData
 {
+    [field: SerializeField] public int Flame { get; private set; }
+    [field: SerializeField] public int Ice { get; private set; }
+    [field: SerializeField] public int Lightning { get; private set; }
+    [field: SerializeField] public int Earth { get; private set; }
+    [field: SerializeField] public int Shadow { get; private set; }
+    [field: SerializeField] public int Light { get; private set; }
+
+    public event System.Action OnChanged;
+
+    public enum Element { Flame, Ice, Lightning, Earth, Shadow, Light }
+
+    public enum stat
+    {
+        flame,
+        ice,
+        lightning,
+        earth,
+        shadow,
+        light
+    }
+
+    public static MarbleData CreateDefault() => new MarbleData();
+
+    public MarbleData(int flame = 0, int ice = 0, int lightning = 0, int earth = 0, int shadow = 0, int light = 0)
+    {
+        Flame = flame;
+        Ice = ice;
+        Lightning = lightning;
+        Earth = earth;
+        Shadow = shadow;
+        Light = light;
+    }
+
+    public void ChangeStat(stat desired_stat, int amount)
+    {
+        switch (desired_stat)
+        {
+            case stat.flame: Flame += amount; break;
+            case stat.ice: Ice += amount; break;
+            case stat.lightning: Lightning += amount; break;
+            case stat.earth: Earth += amount; break;
+            case stat.shadow: Shadow += amount; break;
+            case stat.light: Light += amount; break;
+        }
+        OnChanged?.Invoke();
+    }
+
+    public int GetStat(stat s)
+    {
+        switch (s)
+        {
+            case stat.flame: return Flame;
+            case stat.ice: return Ice;
+            case stat.lightning: return Lightning;
+            case stat.earth: return Earth;
+            case stat.shadow: return Shadow;
+            case stat.light: return Light;
+            default: return 0;
+        }
+    }
+
+    public string GetStatText(stat s)
+    {
+        return GetStat(s).ToString();
+    }
+}
+/*
+[System.Serializable]
+public class MarbleData
+{
     [field: SerializeField] public int AgeAmount { get; private set; } = 0;
     [field: SerializeField] public int ShatterAmount { get; private set; } = 0;
     [field: SerializeField] public Color Cur_Color { get; private set; }
@@ -78,4 +148,4 @@ public class MarbleData
             default: return "";
         }
     }
-}
+} */

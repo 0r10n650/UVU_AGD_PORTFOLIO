@@ -9,10 +9,12 @@ public class ComparisonPopup : MonoBehaviour
     [SerializeField] private Transform rowContainer;
     [SerializeField] private ComparisonRow rowPrefab;
     [SerializeField] private TMP_Text titleText;
-    [SerializeField] private Button closeButton;
     [SerializeField] private string winTitle = "Perfect Match!";
     [SerializeField] private string loseTitle = "Not Quite...";
     [SerializeField] private bool onlyShowRequestedStats = true;
+    [SerializeField] private Button retryButton;
+    [SerializeField] private Button newGoalButton;
+    [SerializeField] private BuildingSystem buildingSystem;
 
     public event Action OnClosed;
 
@@ -24,16 +26,31 @@ public class ComparisonPopup : MonoBehaviour
     private void OnEnable()
     {
         GameStateManager.Instance.OnResult += Show;
-        closeButton.onClick.AddListener(Close);
+        retryButton.onClick.AddListener(Retry);
+        newGoalButton.onClick.AddListener(NewGoal);
+
     }
 
     private void OnDisable()
     {
         if (GameStateManager.Instance != null)
             GameStateManager.Instance.OnResult -= Show;
-        closeButton.onClick.RemoveListener(Close);
+        retryButton.onClick.RemoveListener(Retry);
+        newGoalButton.onClick.RemoveListener(NewGoal);
+    }
+    private void Retry()
+    {
+        panel.SetActive(false);
+        OnClosed?.Invoke();
     }
 
+    private void NewGoal()
+    {
+        panel.SetActive(false);
+        buildingSystem.ResetBuilding();
+        GameStateManager.Instance.NewGoal(1);
+        OnClosed?.Invoke();
+    }
     private void Show(MarbleResult result)
     {
         for (int i = rowContainer.childCount - 1; i >= 0; i--)
@@ -55,13 +72,9 @@ public class ComparisonPopup : MonoBehaviour
         }
 
         titleText.text = result.Won ? winTitle : loseTitle;
+        retryButton.gameObject.SetActive(!result.Won);
+        newGoalButton.gameObject.SetActive(result.Won);
         panel.SetActive(true);
-    }
-
-    private void Close()
-    {
-        panel.SetActive(false);
-        OnClosed?.Invoke();
     }
 
     private static string Pretty(MarbleData.stat s)

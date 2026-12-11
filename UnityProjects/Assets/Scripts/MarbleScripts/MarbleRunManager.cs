@@ -17,7 +17,7 @@ public class MarbleRunManager : MonoBehaviour
 
         foreach (MarbleSpawner spawner in spawners)
         {
-            Marble newMarble = spawner.SpawnMarble(new MarbleData(Color.gray));
+            Marble newMarble = spawner.SpawnMarble(new MarbleData());
             marbles.Add(newMarble);
             OnMarbleSpawned?.Invoke(newMarble);
         }

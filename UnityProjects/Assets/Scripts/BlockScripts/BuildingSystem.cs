@@ -111,6 +111,16 @@ public class BuildingSystem :  BlockRaycastSystem
             }
         }
     }
+    public void ResetBuilding()
+    {
+        grid.ClearAll();
+        placedCounts.Clear();
+        if (preview != null)
+        {
+            Destroy(preview.gameObject);
+            preview = null;
+        }
+    }
     private void OnEnable()
     {
         GameStateManager.Instance.OnStateExit += HandleStateExit;
