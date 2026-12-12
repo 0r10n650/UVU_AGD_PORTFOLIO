@@ -5232,8 +5232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb5b4661a0ec7e49a83073653face03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AspectRatioEnforcer
-  targetAspectWidth: 16
-  targetAspectHeight: 9
+  targetAspect: 1.7777778
 --- !u!1 &1906594163
 GameObject:
   m_ObjectHideFlags: 0
@@ -5498,9 +5497,9 @@ Canvas:
   m_GameObject: {fileID: 1976488595}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 1880824447}
-  m_PlaneDistance: 100
+  m_PlaneDistance: 1
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0

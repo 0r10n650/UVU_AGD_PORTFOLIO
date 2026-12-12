@@ -1,58 +1,43 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Camera))]
-public class AspectRatioEnforcer : MonoBehaviour
+public class AspectLock : MonoBehaviour
 {
-    public float targetAspectWidth = 16f;
-    public float targetAspectHeight = 9f;
+    [SerializeField] private float targetAspect = 16f / 9f;
 
-    private Camera _camera;
-    private int _lastWidth;
-    private int _lastHeight;
+    private Camera cam;
+    private int lastWidth, lastHeight;
 
-    void Start()
+    private void Awake()
     {
-        _camera = GetComponent<Camera>();
-        UpdateCrop();
+        cam = GetComponent<Camera>();
+        Apply();
     }
 
-    void Update()
+    private void Update()
     {
-        if (Screen.width != _lastWidth || Screen.height != _lastHeight)
-        {
-            UpdateCrop();
-        }
+        // Window can be resized in a browser, so re-check when it changes
+        if (Screen.width != lastWidth || Screen.height != lastHeight) Apply();
     }
 
-    void UpdateCrop()
+    private void Apply()
     {
-        _lastWidth = Screen.width;
-        _lastHeight = Screen.height;
+        lastWidth = Screen.width;
+        lastHeight = Screen.height;
 
-        float targetAspect = targetAspectWidth / targetAspectHeight;
         float windowAspect = (float)Screen.width / Screen.height;
-        float scaleHeight = windowAspect / targetAspect;
+        float scale = windowAspect / targetAspect;
 
-        Rect rect = _camera.rect;
-
-        if (scaleHeight < 1.0f)
+        if (scale < 1f)
         {
-            // Screen is taller than target: add letterbox (top/bottom bars)
-            rect.width = 1.0f;
-            rect.height = scaleHeight;
-            rect.x = 0;
-            rect.y = (1.0f - scaleHeight) / 2.0f;
+            // Window is too tall: bars on top and bottom
+            cam.rect = new Rect(0f, (1f - scale) / 2f, 1f, scale);
         }
         else
         {
-            // Screen is wider than target: add pillarbox (left/right bars)
-            float scaleWidth = 1.0f / scaleHeight;
-            rect.width = scaleWidth;
-            rect.height = 1.0f;
-            rect.x = (1.0f - scaleWidth) / 2.0f;
-            rect.y = 0;
+            // Window is too wide: bars on the left and right
+            float width = 1f / scale;
+            cam.rect = new Rect((1f - width) / 2f, 0f, width, 1f);
         }
-
-        _camera.rect = rect;
     }
 }
