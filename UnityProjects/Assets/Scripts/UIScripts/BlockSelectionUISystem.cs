@@ -27,7 +27,7 @@ public class BlockSelectionUISystem: MonoBehaviour
     }
     private void ShowWheel(InputAction.CallbackContext context)
     {
-        GameStateManager.Instance.SetState(GameStateManager.GameStates.Building);
+        GameStateManager.Instance.SetState(GameStateManager.GameStates.Menu);
         DisplayButtons();
     }
     private void ShowPreview(BlockData data)
@@ -65,10 +65,12 @@ public class BlockSelectionUISystem: MonoBehaviour
         {
             Destroy(transform.GetChild(i).gameObject);
         }
-        if (!buildingSystem.HasSelection)
-        {
-            GameStateManager.Instance.SetState(GameStateManager.GameStates.None);
-        }
+
+        // Building only if a block ended up selected, otherwise back to None
+        GameStateManager.Instance.SetState(buildingSystem.HasSelection
+            ? GameStateManager.GameStates.Building
+            : GameStateManager.GameStates.None);
+
         previewData = null;
     }
     public void DisplayButtons()
@@ -78,7 +80,7 @@ public class BlockSelectionUISystem: MonoBehaviour
             Button button = Instantiate(buttonPrefab, transform, false);
 
             float angle = i * (2f * Mathf.PI / blocks.Count) - Mathf.PI / 2f;
-            Vector2 position = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 150f;
+            Vector2 position = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 400f;
 
             button.GetComponent<RectTransform>().anchoredPosition = position;
 

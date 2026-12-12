@@ -49,7 +49,11 @@ public class MarbleStatsPanel : MonoBehaviour
         Detach();
     }
 
-    public void Show() => panel.SetActive(true);   // hook the tutorial's close button to this
+    public void Show()
+    {
+        panel.SetActive(true);
+        Rebuild();   // layout can't be calculated while the panel was inactive
+    }
     public void Hide() => panel.SetActive(false);
 
     private void ShowGoal(MarbleData goal)
@@ -103,6 +107,7 @@ public class MarbleStatsPanel : MonoBehaviour
             StatRow row = Instantiate(rowPrefab, rowContainer);
             row.Setup(StatLabel.Pretty(s), text);
         }
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)rowContainer);
         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)panel.transform);
     }
 }

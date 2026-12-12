@@ -16,7 +16,7 @@ public class BlockButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public void SetButtonData(BlockData block)
     {
         blockData = block;
-        text.text = block.name;
+        text.text = block.Label;
         image.sprite = block.image;
     }
     public void OnPointerEnter(PointerEventData eventData)

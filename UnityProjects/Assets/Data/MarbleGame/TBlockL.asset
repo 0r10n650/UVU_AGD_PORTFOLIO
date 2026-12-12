@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b378629948aaae746bb0acc1f1fc1c76, type: 3}
   m_Name: TBlockL
   m_EditorClassIdentifier: Assembly-CSharp::BlockData
-  <Cur_Material>k__BackingField: {fileID: 2100000, guid: 31f509b564f05b74e9c8b97599af3d06, type: 2}
+  <Cur_Material>k__BackingField: {fileID: 2100000, guid: 37348bbb9f72391498103ee0e4af436a, type: 2}
   <Model>k__BackingField: {fileID: 6409780905361646925, guid: d5caa822ebe4f9e4caec2ce8704125ca, type: 3}
   <image>k__BackingField: {fileID: 0}
+  <blockLimit>k__BackingField: 0

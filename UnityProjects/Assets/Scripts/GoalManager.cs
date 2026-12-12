@@ -7,33 +7,44 @@ using UnityEngine;
 public class GoalManager
 {
     [SerializeField] private List<MarbleData.stat> randomizableStats = new List<MarbleData.stat>();
-    [SerializeField] private int maxAmount = 3;
+    [SerializeField] private int baseMaxAmount = 1;
+
+    private int goalCount = 0;
 
     public event Action<MarbleResult> OnResult;
     public MarbleData Goal { get; private set; }
     public event Action<MarbleData> OnGoalChanged;
 
-    public void NewGoal(int difficulty)
+    public void NewGoal(int _)   // parameter kept for the call site, ignored
     {
+        goalCount++;
+
+        int attributeCount = GetAttributeCount(goalCount);
+        int maxAmount = baseMaxAmount + (goalCount - 1) / 2;
+
         MarbleData goal = MarbleData.CreateDefault();
 
         var chosen = randomizableStats
             .OrderBy(_ => UnityEngine.Random.value)
-            .Take(difficulty);
+            .Take(attributeCount);
 
         foreach (MarbleData.stat stat in chosen)
         {
-            ApplyRandomChange(goal, stat);
+            int amount = UnityEngine.Random.Range(1, maxAmount + 1);
+            goal.ChangeStat(stat, amount);
         }
 
         Goal = goal;
         OnGoalChanged?.Invoke(Goal);
     }
 
-    private void ApplyRandomChange(MarbleData marble, MarbleData.stat stat)
+    private int GetAttributeCount(int goalNumber)
     {
-        int amount = UnityEngine.Random.Range(1, maxAmount + 1);
-        marble.ChangeStat(stat, amount);
+        if (goalNumber >= 8) return 5;
+        if (goalNumber >= 6) return 4;
+        if (goalNumber >= 4) return 3;
+        if (goalNumber >= 2) return 2;
+        return 1;
     }
 
     public void SubmitMarble(Marble marble)

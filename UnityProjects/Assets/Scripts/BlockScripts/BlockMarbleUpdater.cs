@@ -4,7 +4,6 @@ public class MarbleUpdater : MonoBehaviour
 {
     [SerializeField] private MarbleData.stat ChosenStat;
     [SerializeField] private int Amount;
-    [SerializeField] private MarbleData.Element NewElement;
     [SerializeField] private Color NewColor;
     [SerializeField] private Material NewMaterial;
    

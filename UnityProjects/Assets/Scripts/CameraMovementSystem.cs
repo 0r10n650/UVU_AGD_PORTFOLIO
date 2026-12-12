@@ -72,11 +72,12 @@ public class CameraMovementSystem : MonoBehaviour
         }
         if (curState == state.Pan)
         {
-            Vector3 right = cam.transform.right * Input.GetAxis("Mouse X") * panSpeed;
-            Vector3 up = cam.transform.up * Input.GetAxis("Mouse Y") * panSpeed;
+            float scaledPanSpeed = panSpeed * (distance / maxDistance);
+            Vector3 right = cam.transform.right * Input.GetAxis("Mouse X") * scaledPanSpeed;
+            Vector3 up = cam.transform.up * Input.GetAxis("Mouse Y") * scaledPanSpeed;
             Vector3 spot = pivot.position - (right + up);
             spot = new Vector3(Mathf.Clamp(spot.x, grid.transform.position.x, grid.transform.position.x + grid.width),
-                pivot.position.y,
+                spot.y,
                 Mathf.Clamp(spot.z, grid.transform.position.z, grid.transform.position.z + grid.depth));
             pivot.position = spot;
         }

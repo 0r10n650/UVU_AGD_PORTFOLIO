@@ -41,13 +41,15 @@ public class ComparisonPopup : MonoBehaviour
     private void Retry()
     {
         panel.SetActive(false);
+        GameStateManager.Instance.StopSimulation();
         OnClosed?.Invoke();
     }
 
     private void NewGoal()
     {
         panel.SetActive(false);
-        buildingSystem.ResetBuilding();
+        //buildingSystem.ResetBuilding();
+        GameStateManager.Instance.StopSimulation();
         GameStateManager.Instance.NewGoal(1);
         OnClosed?.Invoke();
     }

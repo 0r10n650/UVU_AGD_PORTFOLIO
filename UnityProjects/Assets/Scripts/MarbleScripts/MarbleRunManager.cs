@@ -11,6 +11,14 @@ public class MarbleRunManager : MonoBehaviour
 
     public bool Running { get; private set; } = false ;
 
+    private void OnEnable() => GameStateManager.Instance.OnStateExit += HandleStateExit;
+    private void OnDisable() { if (GameStateManager.Instance != null) GameStateManager.Instance.OnStateExit -= HandleStateExit; }
+
+    private void HandleStateExit(GameStateManager.GameStates exited)
+    {
+        if (exited == GameStateManager.GameStates.Simulation) StopRun();
+    }
+
     public void StartRun()
     {
         spawners = new List<MarbleSpawner>(FindObjectsByType<MarbleSpawner>());

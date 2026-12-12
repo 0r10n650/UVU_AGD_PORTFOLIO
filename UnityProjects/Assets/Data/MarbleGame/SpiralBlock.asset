@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b378629948aaae746bb0acc1f1fc1c76, type: 3}
   m_Name: SpiralBlock
   m_EditorClassIdentifier: Assembly-CSharp::BlockData
-  <Cur_Material>k__BackingField: {fileID: 2100000, guid: 31f509b564f05b74e9c8b97599af3d06, type: 2}
+  <Cur_Material>k__BackingField: {fileID: 2100000, guid: 37348bbb9f72391498103ee0e4af436a, type: 2}
   <Model>k__BackingField: {fileID: 7718113636980564401, guid: 6cc046f4667e22b4d8ded5391d05854b, type: 3}
-  <image>k__BackingField: {fileID: 0}
+  <image>k__BackingField: {fileID: 21300000, guid: de333e7b35c317445ac7685932604c31, type: 3}
   <blockLimit>k__BackingField: 0
+  <DisplayName>k__BackingField: Spiral Block

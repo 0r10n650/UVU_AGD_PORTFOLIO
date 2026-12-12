@@ -4,13 +4,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static GameStateManager;
 
-
 public class GameStateManager : MonoBehaviour
 {
     public static GameStateManager Instance;
 
     public GameStates GameState { get; private set; } = GameStates.None;
 
+    public event Action<GameStates> OnStateEnter;
     public event Action<GameStates> OnStateExit;
 
     [SerializeField] private GoalManager goalManager = new GoalManager();
@@ -18,6 +18,8 @@ public class GameStateManager : MonoBehaviour
     public MarbleData Goal => goalManager.Goal;
     public void NewGoal(int difficulty) => goalManager.NewGoal(difficulty);
     public void SubmitMarble(Marble marble) => goalManager.SubmitMarble(marble);
+    public bool CameraHeld { get; private set; }
+    public event Action<bool> OnCameraHeldChanged;
 
     public GameControls controls;
     public enum GameStates
@@ -31,7 +33,7 @@ public class GameStateManager : MonoBehaviour
 
     private void Start()
     {
-        if (Instance != this) return;   // a duplicate that is about to be destroyed shouldn't make a goal
+        if (Instance != this) return;
         NewGoal(1);
     }
 
@@ -49,8 +51,8 @@ public class GameStateManager : MonoBehaviour
         controls = new GameControls();
         controls.Gameplay.EnterCameraMode.started += EnableCamera;
         controls.Gameplay.EnterCameraMode.canceled += DisableCamera;
-        controls.Gameplay.TriggerDeleteMode.performed += EnterDeletionMode;
-        controls.Gameplay.ClearState.performed += ClearState;
+        controls.Gameplay.TriggerDeleteMode.performed += ToggleDeleteMode;
+        controls.Gameplay.ClearState.performed += ExitCurrentMode;
         controls.BuildControls.Enable();
         controls.CameraControls.Disable();
         controls.Gameplay.Enable();
@@ -60,6 +62,38 @@ public class GameStateManager : MonoBehaviour
     {
         OnStateExit?.Invoke(GameState);
         GameState = newState;
+        OnStateEnter?.Invoke(GameState);
+    }
+
+    public void ToggleDeleteMode(InputAction.CallbackContext context)
+    {
+        ToggleDeleteMode();
+    }
+    public void ToggleDeleteMode()
+    {
+        if (GameState == GameStates.Deletion)
+            SetState(GameStates.None);
+        else if (GameState == GameStates.Building || GameState == GameStates.None)
+            SetState(GameStates.Deletion);
+    }
+    public void StartSimulation()
+    {
+        SetState(GameStates.Simulation);
+    }
+
+    public void StopSimulation()
+    {
+        if (GameState == GameStates.Simulation)
+            SetState(GameStates.None);
+    }
+
+
+    private void ExitCurrentMode(InputAction.CallbackContext context)
+    {
+        if (GameState == GameStates.Deletion ||
+            GameState == GameStates.Building ||
+            GameState == GameStates.Simulation)
+            SetState(GameStates.None);
     }
 
     public event Action<MarbleData> OnGoalChanged
@@ -78,18 +112,15 @@ public class GameStateManager : MonoBehaviour
     {
         controls.BuildControls.Disable();
         controls.CameraControls.Enable();
+        CameraHeld = true;
+        OnCameraHeldChanged?.Invoke(true);
     }
+
     private void DisableCamera(InputAction.CallbackContext context)
     {
         controls.BuildControls.Enable();
         controls.CameraControls.Disable();
-    }
-    private void EnterDeletionMode(InputAction.CallbackContext context)
-    {
-        SetState(GameStates.Deletion);
-    }
-    private void ClearState(InputAction.CallbackContext context)
-    {
-        SetState(GameStates.None);
+        CameraHeld = false;
+        OnCameraHeldChanged?.Invoke(false);
     }
 }
